@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+</head>
+<body>
+    <form name="formdata" onsubmit="return validnama(nama.value) && validpos(pos.value)">
+        Nama: <input type="text" name="nama"><br><br>
+        Kode Pos: <input type="text" name="pos"><br><br>
+        <button type="submit">Kirim</button>
+    </form>
+
+    <script language="JavaScript">
+        function validnama(inputnama) {
+            panjangnama=inputnama.length
+            if (panjangnama == 0) {
+                alert("anda belum memasukkan nama")
+                document.formdata.nama.focus()
+            }
+        }
+        function validpos(pos) {
+            panjang = pos.length
+            digits = "0123456789"
+            if(panjang != 5) {
+                alert("panjang kode postnya salah")
+                document.formdata.pos.focus()
+            }
+        }
+    </script>
+</body>
+</html>

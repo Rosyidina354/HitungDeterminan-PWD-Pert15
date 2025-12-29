@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Menghitung Determinan</title>
+    <style>
+        body {
+            background-color: lightgreen;
+            font-family: Arial, sans-serif;
+            font-size: 18px;
+            color: #333;
+            margin-left: 20px;
+        }
+
+        h2 {
+            color: darkblue;
+        }
+
+        input[type="number"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 15px;
+            border: 1px solid #ccc;
+            border-radius: 15px;
+            box-sizing: border-box;
+            transition: 0.25s;
+
+        }
+
+        input[type="number"]:active {
+            box-shadow: none;
+            transform: translateY(2px);
+        }
+
+        input[type="number"]:hover {
+            border-color: #003d80;
+            box-shadow: 0 0 5px rgba(0, 61, 128, 0.5);
+            background-color: #f0f8ff;
+            opacity: 0.9;
+        }
+
+        button {
+            background-color: #0056b3;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 15px;
+            cursor: pointer;
+            margin-right: 10px;
+            margin-left: 5px;
+        }
+
+        button:hover {
+            background-color: #003d80;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        button[type="button"]:active {
+            box-shadow: none;
+            transform: translateY(2px);
+        }
+
+        button[type="button"]:hover {
+            background-color: #003d80;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+            scale: 0.98;
+        }
+
+        hr {
+            border-radius: 10px;
+            height: 20px;
+            background: lightgray;
+            margin: 40px 0;
+        }
+
+        #hasil {
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h2>Program Menghitung Determinan</h2>
+    <hr>
+
+    <form onsubmit="return hitungDeterminant();">
+        <label>Masukkan nilai A:</label><br>
+        <input type="number" id="a" required><br>
+
+        <label>Masukkan nilai B:</label><br>
+        <input type="number" id="b" required><br>
+
+        <label>Masukkan nilai C:</label><br>
+        <input type="number" id="c" required><br><br>
+
+        <button type="submit">Hitung Determinan</button>
+    </form>
+    <hr>
+
+    <div id="hasil"></div>
+
+    <script>
+
+          alert("asslamualaikum wrwb")
+            let nama = "";
+            while (nama === null || nama.trim().toLowerCase() !== "adin") {
+                nama = prompt("sebelum melanjutkan, di mohon untuk masukkan nama: adin");
+            }
+            alert("selamat datang di perhitungan determinan Adin Rosyidina");
+
+        function hitungDeterminant() {
+            let A = parseFloat(document.getElementById("a").value);
+            let B = parseFloat(document.getElementById("b").value);
+            let C = parseFloat(document.getElementById("c").value);
+
+            let D = (B * B) - (4 * A * C);
+            let keterangan = "";
+
+            if (D > 0) {
+                keterangan = "Determinannya lebih dari nol (di atas garis kurva)";
+            } else if (D === 0) {
+                keterangan = "Determinannya sama dengan nol (berada di garis kurva)";
+            } else {
+                keterangan = "Determinannya kurang dari nol (di bawah garis kurva)";
+            }
+
+            document.getElementById("hasil").innerHTML =
+                "<b>Hasil Perhitungan:</b><br>" +
+                "A = " + A + "<br>" +
+                "B = " + B + "<br>" +
+                "C = " + C + "<br><br>" +
+                "Nilai Determinan = <b>" + D + "</b><br>" +
+                keterangan;
+
+            return false;
+        }
+    </script>
+
+</body>
+
+</html>

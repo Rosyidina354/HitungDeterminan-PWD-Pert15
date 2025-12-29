@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Program Pembelian Semen</title>
+</head>
+<style>
+        body {
+            background: linear-gradient(135deg, #f1f5f9, #e2e8f0);
+            margin: 0;
+            padding: 0;
+            font-family: 'Times New Roman', Times, serif;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1e293b;
+            margin-bottom: 8px;
+        }
+
+        h2 {
+            text-align: center;
+            color: #475569;
+            font-weight: 500;
+            margin-bottom: 30px;
+        }
+</style>
+
+<body>
+    <h1>Toko Bangunan Adin Rosyidina</h1>
+    <h2>Hasil Pembelian Semen</h2>
+    <div id="output"></div>
+
+    <script>
+
+        alert("asslamualaikum wrwb")
+        let nama = "";
+        while (nama === null || nama.trim().toLowerCase() !== "adin") {
+            nama = prompt("sebelum melanjutkan, di mohon untuk masukkan nama: adin");
+        }
+        alert("selamat datang di Toko Bangunan Adin Rosyidina");
+
+        let namapembeli = prompt("Masukkan Nama Anda:");
+        let merk = prompt("Masukkan Merk Semen:");
+        let harga = parseInt(prompt("Masukkan Harga per Sak:"));
+        let jumlah = parseInt(prompt("Masukkan Jumlah Pembelian (sak):"));
+        
+        let total = harga * jumlah;
+        let keterangan = "";
+
+        if (jumlah < 10) {
+            total += 5000;
+            keterangan = "Biaya pengiriman Rp 5.000";
+        } else {
+            let diskon = total * 0.05;
+            total -= diskon;
+            keterangan = "Diskon 5%";
+        }
+
+
+        document.getElementById("output").innerHTML = `
+        <p><strong>Nama Pembeli:</strong> ${namapembeli}</p>
+        <p><strong>Merk Semen:</strong> ${merk}</p>
+        <p><strong>Jumlah Pembelian:</strong> ${jumlah} sak</p>
+        <p><strong>Total Biaya:</strong> Rp ${total}</p>
+        <p><strong>Keterangan:</strong> ${keterangan}</p>
+    `;
+    </script>
+
+</body>
+
+</html>
